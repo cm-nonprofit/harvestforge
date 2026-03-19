@@ -1,0 +1,1865 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HarvestForge — Forging a Future Where No Meal Goes to Waste</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #FAFAF5;
+            --surface: #F0EDE4;
+            --text: #2D3A2E;
+            --muted: #7A8B6F;
+            --primary: #4A7C59;
+            --secondary: #D4A84B;
+            --accent: #E8734A;
+            --donate: #E8523A;
+            --radius: 20px;
+            --nav-height: 72px;
+        }
+
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: var(--nav-height);
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            color: var(--text);
+            background: var(--bg);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5 {
+            font-family: 'DM Serif Display', Georgia, 'Times New Roman', serif;
+            line-height: 1.2;
+            font-weight: 400;
+        }
+
+        h1 { font-size: clamp(2.4rem, 5vw, 4rem); }
+        h2 { font-size: clamp(1.8rem, 3.5vw, 2.8rem); }
+        h3 { font-size: clamp(1.2rem, 2vw, 1.6rem); }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        /* NAV */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: var(--nav-height);
+            z-index: 1000;
+            background: rgba(250, 250, 245, 0.75);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(74, 124, 89, 0.1);
+            transition: box-shadow 0.3s ease;
+        }
+
+        .nav.scrolled {
+            box-shadow: 0 4px 24px rgba(45, 58, 46, 0.08);
+        }
+
+        .nav-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .nav-logo {
+            font-family: 'DM Serif Display', Georgia, serif;
+            font-size: 1.5rem;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-logo svg {
+            width: 36px;
+            height: 36px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text);
+            font-size: 0.9rem;
+            font-weight: 500;
+            letter-spacing: 0.02em;
+            transition: color 0.2s;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-family: 'Inter', system-ui, sans-serif;
+            font-size: 0.95rem;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            gap: 8px;
+        }
+
+        .btn:focus-visible {
+            outline: 3px solid var(--secondary);
+            outline-offset: 3px;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        .btn-primary:hover {
+            background: #3d6a4b;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(74, 124, 89, 0.3);
+        }
+
+        .btn-donate {
+            background: var(--donate);
+            color: #fff;
+        }
+
+        .btn-donate:hover {
+            background: #d4442e;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(232, 82, 58, 0.35);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: #fff;
+            transform: translateY(-2px);
+        }
+
+        .nav-donate-btn {
+            padding: 8px 22px;
+            font-size: 0.85rem;
+        }
+
+        /* HAMBURGER */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 4px;
+        }
+
+        .hamburger span {
+            display: block;
+            width: 24px;
+            height: 2px;
+            background: var(--text);
+            transition: all 0.3s ease;
+        }
+
+        /* HERO */
+        #home {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            padding-top: var(--nav-height);
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+        }
+
+        .hero-bg img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(250,250,245,0.92) 40%, rgba(250,250,245,0.7) 100%);
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 680px;
+            padding: 80px 0;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 16px;
+            background: rgba(74, 124, 89, 0.1);
+            border-radius: 50px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 24px;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+
+        .hero-title {
+            margin-bottom: 20px;
+            color: var(--text);
+        }
+
+        .hero-title em {
+            color: var(--primary);
+            font-style: italic;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1rem, 1.8vw, 1.2rem);
+            color: var(--muted);
+            margin-bottom: 36px;
+            max-width: 560px;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 48px;
+            margin-top: 56px;
+            padding-top: 32px;
+            border-top: 1px solid rgba(74, 124, 89, 0.15);
+        }
+
+        .hero-stat-number {
+            font-family: 'DM Serif Display', Georgia, serif;
+            font-size: 2rem;
+            color: var(--primary);
+        }
+
+        .hero-stat-label {
+            font-size: 0.82rem;
+            color: var(--muted);
+            margin-top: 2px;
+        }
+
+        .hero-svg {
+            position: absolute;
+            right: -40px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 2;
+            opacity: 0.15;
+        }
+
+        /* SECTIONS */
+        section {
+            padding: 100px 0;
+        }
+
+        .section-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--primary);
+            margin-bottom: 16px;
+        }
+
+        .section-label::before {
+            content: '';
+            display: block;
+            width: 32px;
+            height: 2px;
+            background: var(--secondary);
+        }
+
+        .section-title {
+            margin-bottom: 20px;
+        }
+
+        .section-desc {
+            color: var(--muted);
+            max-width: 600px;
+            font-size: 1.05rem;
+            margin-bottom: 48px;
+        }
+
+        /* DIVIDER SVG */
+        .section-divider {
+            width: 100%;
+            overflow: hidden;
+            line-height: 0;
+        }
+
+        .section-divider svg {
+            width: 100%;
+            height: 60px;
+            display: block;
+        }
+
+        /* PROBLEM SECTION */
+        #problem {
+            background: var(--surface);
+        }
+
+        .problem-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 64px;
+            align-items: center;
+        }
+
+        .problem-image {
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(45, 58, 46, 0.1);
+        }
+
+        .problem-image img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+        }
+
+        .problem-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 36px;
+        }
+
+        .problem-stat {
+            background: rgba(74, 124, 89, 0.06);
+            border-radius: 16px;
+            padding: 20px;
+        }
+
+        .problem-stat-value {
+            font-family: 'DM Serif Display', Georgia, serif;
+            font-size: 1.8rem;
+            color: var(--accent);
+        }
+
+        .problem-stat-text {
+            font-size: 0.85rem;
+            color: var(--muted);
+            margin-top: 4px;
+        }
+
+        /* EVOLUTION */
+        #evolution {
+            background: var(--bg);
+        }
+
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 28px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, var(--primary), var(--secondary));
+        }
+
+        .timeline-item {
+            display: flex;
+            gap: 32px;
+            margin-bottom: 48px;
+            position: relative;
+        }
+
+        .timeline-dot {
+            width: 58px;
+            min-width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            background: var(--bg);
+            border: 3px solid var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .timeline-dot svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        .timeline-content {
+            background: rgba(255,255,255,0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(74, 124, 89, 0.1);
+            border-radius: var(--radius);
+            padding: 28px;
+            flex: 1;
+        }
+
+        .timeline-year {
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            margin-bottom: 8px;
+        }
+
+        .timeline-content h3 {
+            margin-bottom: 8px;
+        }
+
+        .timeline-content p {
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+
+        /* PROGRAMS */
+        #programs {
+            background: var(--surface);
+        }
+
+        .programs-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 28px;
+        }
+
+        .program-card {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(74, 124, 89, 0.08);
+            border-radius: var(--radius);
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .program-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 50px rgba(45, 58, 46, 0.12);
+        }
+
+        .program-card-image {
+            height: 220px;
+            overflow: hidden;
+        }
+
+        .program-card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .program-card:hover .program-card-image img {
+            transform: scale(1.05);
+        }
+
+        .program-card-body {
+            padding: 28px;
+        }
+
+        .program-card-tag {
+            display: inline-block;
+            padding: 4px 12px;
+            background: rgba(74, 124, 89, 0.08);
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            margin-bottom: 12px;
+        }
+
+        .program-card h3 {
+            margin-bottom: 10px;
+        }
+
+        .program-card p {
+            color: var(--muted);
+            font-size: 0.92rem;
+        }
+
+        /* IMPACT */
+        #impact {
+            background: var(--primary);
+            color: #fff;
+            position: relative;
+            overflow: hidden;
+        }
+
+        #impact .section-label {
+            color: var(--secondary);
+        }
+
+        #impact .section-label::before {
+            background: var(--secondary);
+        }
+
+        #impact .section-title {
+            color: #fff;
+        }
+
+        #impact .section-desc {
+            color: rgba(255,255,255,0.7);
+        }
+
+        .impact-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 28px;
+        }
+
+        .impact-card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: var(--radius);
+            padding: 32px 24px;
+            text-align: center;
+        }
+
+        .impact-card svg {
+            width: 48px;
+            height: 48px;
+            margin: 0 auto 16px;
+        }
+
+        .impact-number {
+            font-family: 'DM Serif Display', Georgia, serif;
+            font-size: 2.4rem;
+            color: var(--secondary);
+            margin-bottom: 6px;
+        }
+
+        .impact-label {
+            font-size: 0.88rem;
+            color: rgba(255,255,255,0.75);
+        }
+
+        .impact-bg-pattern {
+            position: absolute;
+            right: -100px;
+            bottom: -100px;
+            opacity: 0.06;
+        }
+
+        /* FOUNDER */
+        #founder {
+            background: var(--bg);
+        }
+
+        .founder-grid {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 64px;
+            align-items: center;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .founder-image-wrapper {
+            position: relative;
+        }
+
+        .founder-image {
+            width: 300px;
+            height: 360px;
+            border-radius: var(--radius);
+            overflow: hidden;
+            background: var(--surface);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .founder-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .founder-deco {
+            position: absolute;
+            width: 300px;
+            height: 360px;
+            border: 3px solid var(--secondary);
+            border-radius: var(--radius);
+            top: 16px;
+            left: 16px;
+            z-index: -1;
+        }
+
+        .founder-name {
+            font-size: 1.4rem;
+            color: var(--primary);
+            margin-bottom: 4px;
+        }
+
+        .founder-role {
+            font-size: 0.9rem;
+            color: var(--muted);
+            margin-bottom: 20px;
+        }
+
+        .founder-text {
+            color: var(--text);
+            font-size: 1rem;
+            margin-bottom: 16px;
+        }
+
+        .founder-quote {
+            font-family: 'DM Serif Display', Georgia, serif;
+            font-size: 1.3rem;
+            font-style: italic;
+            color: var(--primary);
+            border-left: 3px solid var(--secondary);
+            padding-left: 20px;
+            margin-top: 24px;
+        }
+
+        /* CONTACT */
+        #contact {
+            background: var(--surface);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 64px;
+            align-items: start;
+        }
+
+        .contact-info-card {
+            background: rgba(255,255,255,0.6);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(74, 124, 89, 0.08);
+            border-radius: var(--radius);
+            padding: 36px;
+        }
+
+        .contact-info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .contact-info-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .contact-icon {
+            width: 48px;
+            height: 48px;
+            min-width: 48px;
+            background: rgba(74, 124, 89, 0.08);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .contact-icon svg {
+            width: 22px;
+            height: 22px;
+        }
+
+        .contact-info-label {
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .contact-info-value {
+            color: var(--text);
+            font-weight: 500;
+            margin-top: 2px;
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .form-group label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .form-group input,
+        .form-group textarea {
+            padding: 14px 18px;
+            border: 2px solid rgba(74, 124, 89, 0.12);
+            border-radius: 14px;
+            font-family: 'Inter', system-ui, sans-serif;
+            font-size: 0.95rem;
+            color: var(--text);
+            background: rgba(255,255,255,0.8);
+            transition: border-color 0.3s, box-shadow 0.3s;
+            outline: none;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(74, 124, 89, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 140px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        /* DONATE */
+        #donate {
+            background: linear-gradient(135deg, #2D3A2E 0%, #1a251b 100%);
+            color: #fff;
+            position: relative;
+            overflow: hidden;
+        }
+
+        #donate .section-label {
+            color: var(--secondary);
+        }
+
+        #donate .section-label::before {
+            background: var(--secondary);
+        }
+
+        #donate .section-title {
+            color: #fff;
+        }
+
+        #donate .section-desc {
+            color: rgba(255,255,255,0.65);
+        }
+
+        .donate-wrapper {
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .donate-amounts {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .donate-amount {
+            padding: 14px 28px;
+            border: 2px solid rgba(255,255,255,0.2);
+            border-radius: 14px;
+            background: rgba(255,255,255,0.06);
+            color: #fff;
+            font-family: 'Inter', system-ui, sans-serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .donate-amount:hover,
+        .donate-amount.active {
+            border-color: var(--secondary);
+            background: rgba(212, 168, 75, 0.15);
+            color: var(--secondary);
+        }
+
+        .donate-custom {
+            width: 160px;
+            padding: 14px 18px;
+            border: 2px solid rgba(255,255,255,0.2);
+            border-radius: 14px;
+            background: rgba(255,255,255,0.06);
+            color: #fff;
+            font-family: 'Inter', system-ui, sans-serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-align: center;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        .donate-custom::placeholder {
+            color: rgba(255,255,255,0.4);
+        }
+
+        .donate-custom:focus {
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 4px rgba(212, 168, 75, 0.15);
+        }
+
+        .donate-desc {
+            color: rgba(255,255,255,0.6);
+            font-size: 0.9rem;
+            margin-bottom: 32px;
+        }
+
+        .donate-svg {
+            margin: 0 auto 40px;
+        }
+
+        .donate-bg-circle {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.04;
+            background: var(--secondary);
+        }
+
+        /* FOOTER */
+        footer {
+            background: #1a251b;
+            color: rgba(255,255,255,0.6);
+            padding: 48px 0 28px;
+        }
+
+        .footer-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            flex-wrap: wrap;
+            gap: 32px;
+            margin-bottom: 36px;
+        }
+
+        .footer-brand {
+            font-family: 'DM Serif Display', Georgia, serif;
+            font-size: 1.3rem;
+            color: #fff;
+            margin-bottom: 8px;
+        }
+
+        .footer-tagline {
+            font-size: 0.88rem;
+            max-width: 280px;
+        }
+
+        .footer-links h4 {
+            color: #fff;
+            font-size: 0.95rem;
+            margin-bottom: 14px;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 8px;
+        }
+
+        .footer-links a {
+            color: rgba(255,255,255,0.6);
+            font-size: 0.88rem;
+            transition: color 0.2s;
+        }
+
+        .footer-links a:hover {
+            color: var(--secondary);
+        }
+
+        .footer-email a {
+            color: var(--secondary);
+            font-weight: 500;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.08);
+            padding-top: 24px;
+            text-align: center;
+            font-size: 0.82rem;
+        }
+
+        /* TOAST */
+        .toast {
+            position: fixed;
+            bottom: 32px;
+            right: 32px;
+            padding: 16px 28px;
+            border-radius: 14px;
+            color: #fff;
+            font-weight: 600;
+            font-size: 0.92rem;
+            z-index: 2000;
+            transform: translateY(120px);
+            opacity: 0;
+            transition: all 0.4s ease;
+            font-family: 'Inter', system-ui, sans-serif;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .toast-success {
+            background: var(--primary);
+        }
+
+        .toast-donate {
+            background: var(--secondary);
+            color: var(--text);
+        }
+
+        /* MODAL */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(8px);
+            z-index: 3000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .modal {
+            background: var(--bg);
+            border-radius: var(--radius);
+            padding: 48px;
+            max-width: 420px;
+            width: 90%;
+            text-align: center;
+            transform: scale(0.9);
+            transition: transform 0.3s;
+        }
+
+        .modal-overlay.active .modal {
+            transform: scale(1);
+        }
+
+        .modal h3 {
+            margin-bottom: 12px;
+            color: var(--primary);
+        }
+
+        .modal p {
+            color: var(--muted);
+            margin-bottom: 24px;
+        }
+
+        /* ANIMATIONS */
+        [data-animate] {
+            opacity: 0;
+            transform: translateY(32px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+
+        [data-animate].visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        [data-animate="slide-left"] {
+            transform: translateX(-40px);
+        }
+
+        [data-animate="slide-left"].visible {
+            transform: translateX(0);
+        }
+
+        [data-animate="slide-right"] {
+            transform: translateX(40px);
+        }
+
+        [data-animate="slide-right"].visible {
+            transform: translateX(0);
+        }
+
+        [data-animate="scale"] {
+            transform: scale(0.9);
+        }
+
+        [data-animate="scale"].visible {
+            transform: scale(1);
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 900px) {
+            .problem-grid,
+            .contact-grid,
+            .founder-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .founder-grid {
+                justify-items: center;
+                text-align: center;
+            }
+
+            .founder-quote {
+                text-align: left;
+            }
+
+            .impact-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .programs-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-stats {
+                gap: 32px;
+            }
+
+            .hero-svg {
+                display: none;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .nav-links {
+                position: fixed;
+                top: var(--nav-height);
+                left: 0;
+                right: 0;
+                background: rgba(250,250,245,0.97);
+                backdrop-filter: blur(16px);
+                flex-direction: column;
+                gap: 0;
+                padding: 16px 0;
+                transform: translateY(-120%);
+                transition: transform 0.35s ease;
+                box-shadow: 0 12px 32px rgba(0,0,0,0.08);
+            }
+
+            .nav-links.open {
+                transform: translateY(0);
+            }
+
+            .nav-links li {
+                width: 100%;
+            }
+
+            .nav-links a {
+                display: block;
+                padding: 14px 24px;
+            }
+
+            .nav-links a::after {
+                display: none;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .impact-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 16px;
+            }
+
+            .hero-stats {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            section {
+                padding: 64px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" role="navigation" aria-label="Main navigation">
+    <div class="nav-inner">
+        <a href="#home" class="nav-logo" aria-label="HarvestForge home">
+            <!-- Logo SVG: A stylized fork and leaf combined into a circular mark -->
+            <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="18" cy="18" r="17" stroke="#4A7C59" stroke-width="2" fill="rgba(74,124,89,0.08)"/>
+                <path d="M12 8v8c0 3.3 2.7 6 6 6s6-2.7 6-6V8" stroke="#4A7C59" stroke-width="2" stroke-linecap="round"/>
+                <line x1="18" y1="22" x2="18" y2="30" stroke="#4A7C59" stroke-width="2" stroke-linecap="round"/>
+                <line x1="15" y1="8" x2="15" y2="14" stroke="#4A7C59" stroke-width="1.5" stroke-linecap="round"/>
+                <line x1="18" y1="8" x2="18" y2="14" stroke="#4A7C59" stroke-width="1.5" stroke-linecap="round"/>
+                <line x1="21" y1="8" x2="21" y2="14" stroke="#4A7C59" stroke-width="1.5" stroke-linecap="round"/>
+                <path d="M24 18c2-1 4-0.5 5 1" stroke="#D4A84B" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+                <path d="M26 16c1.5 0 3 1 3 3" stroke="#D4A84B" stroke-width="1.2" stroke-linecap="round" fill="none"/>
+            </svg>
+            HarvestForge
+        </a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about-nav" onclick="document.getElementById('problem').scrollIntoView({behavior:'smooth'});return false;">About Us</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li><a href="#donate" class="btn btn-donate nav-donate-btn">Donate</a></li>
+        </ul>
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section id="home">
+    <div class="hero-bg">
+        <img src="assets/hero-bg.jpg" alt="Volunteers serving food in a community setting" loading="eager">
+    </div>
+    <div class="hero-overlay"></div>
+    <!-- Hero SVG: Abstract organic shapes representing food flow — curved arcs with leaf motifs -->
+    <svg class="hero-svg" width="500" height="500" viewBox="0 0 500 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="250" cy="250" r="200" stroke="#4A7C59" stroke-width="1"/>
+        <circle cx="250" cy="250" r="150" stroke="#D4A84B" stroke-width="1"/>
+        <circle cx="250" cy="250" r="100" stroke="#4A7C59" stroke-width="1"/>
+        <path d="M250 50 Q350 150 250 250 Q150 350 250 450" stroke="#4A7C59" stroke-width="1.5" fill="none"/>
+        <path d="M50 250 Q150 150 250 250 Q350 350 450 250" stroke="#D4A84B" stroke-width="1.5" fill="none"/>
+        <circle cx="250" cy="50" r="6" fill="#4A7C59"/>
+        <circle cx="450" cy="250" r="6" fill="#D4A84B"/>
+        <circle cx="250" cy="450" r="6" fill="#4A7C59"/>
+        <circle cx="50" cy="250" r="6" fill="#D4A84B"/>
+    </svg>
+    <div class="container hero-content">
+        <div class="hero-badge" data-animate>
+            <!-- Small leaf icon -->
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 14C2 14 3 4 14 2C14 2 12 12 2 14Z" fill="#4A7C59"/><path d="M2 14C6 10 10 6 14 2" stroke="#FAFAF5" stroke-width="1"/></svg>
+            Rescuing Meals, Nourishing Lives
+        </div>
+        <h1 class="hero-title" data-animate>Forging a Future Where <em>No Meal</em> Goes to Waste</h1>
+        <p class="hero-subtitle" data-animate>We rescue surplus food from restaurants and grocery stores and deliver it to families and shelters before it ever reaches a landfill.</p>
+        <div class="hero-actions" data-animate>
+            <a href="#programs" class="btn btn-primary">Our Programs</a>
+            <a href="#donate" class="btn btn-donate">Donate Now</a>
+        </div>
+        <div class="hero-stats" data-animate>
+            <div>
+                <div class="hero-stat-number">42K+</div>
+                <div class="hero-stat-label">Meals Rescued Monthly</div>
+            </div>
+            <div>
+                <div class="hero-stat-number">160</div>
+                <div class="hero-stat-label">Partner Restaurants</div>
+            </div>
+            <div>
+                <div class="hero-stat-number">3,200</div>
+                <div class="hero-stat-label">Families Served</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- DIVIDER -->
+<div class="section-divider">
+    <svg viewBox="0 0 1440 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0,60 C360,0 1080,0 1440,60 L1440,60 L0,60 Z" fill="#F0EDE4"/>
+    </svg>
+</div>
+
+<!-- PROBLEM -->
+<section id="problem">
+    <div class="container">
+        <div class="problem-grid">
+            <div data-animate="slide-left">
+                <div class="section-label">The Problem</div>
+                <h2 class="section-title">Millions of Meals Wasted While Neighbors Go Hungry</h2>
+                <p style="color:var(--muted);font-size:1.02rem;margin-bottom:16px;">Every day, restaurants, grocery stores, and catering companies discard thousands of pounds of perfectly edible food. Meanwhile, one in eight people in our community struggles to put a meal on the table. This disconnect between surplus and scarcity is not just a logistical failure — it's a moral one.</p>
+                <p style="color:var(--muted);font-size:1.02rem;">The food that fills our dumpsters could fill the plates of families, children, and seniors who face hunger every single night. The gap between waste and need is not a shortage of food — it's a shortage of connection.</p>
+                <div class="problem-stats">
+                    <div class="problem-stat" data-animate>
+                        <div class="problem-stat-value">119B lbs</div>
+                        <div class="problem-stat-text">of food wasted annually in the U.S.</div>
+                    </div>
+                    <div class="problem-stat" data-animate>
+                        <div class="problem-stat-value">34M</div>
+                        <div class="problem-stat-text">Americans face food insecurity</div>
+                    </div>
+                    <div class="problem-stat" data-animate>
+                        <div class="problem-stat-value">40%</div>
+                        <div class="problem-stat-text">of all food produced is never eaten</div>
+                    </div>
+                    <div class="problem-stat" data-animate>
+                        <div class="problem-stat-value">8%</div>
+                        <div class="problem-stat-text">of global emissions from food waste</div>
+                    </div>
+                </div>
+            </div>
+            <div class="problem-image" data-animate="slide-right">
+                <img src="assets/problem.jpg" alt="Surplus food being discarded in restaurant kitchen" loading="lazy">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- DIVIDER -->
+<div class="section-divider">
+    <svg viewBox="0 0 1440 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0,0 C360,60 1080,60 1440,0 L1440,60 L0,60 Z" fill="#F0EDE4"/>
+        <path d="M0,0 L1440,0 L1440,0 C1080,60 360,60 0,0 Z" fill="#FAFAF5"/>
+    </svg>
+</div>
+
+<!-- EVOLUTION -->
+<section id="evolution">
+    <div class="container">
+        <div style="text-align:center;max-width:640px;margin:0 auto 56px;">
+            <div class="section-label" style="justify-content:center;" data-animate>Our Journey</div>
+            <h2 class="section-title" data-animate>From a Student's Vision to a Community Movement</h2>
+            <p class="section-desc" style="margin:12px auto 0;" data-animate>What started as a computer science project evolved into a full-scale food rescue operation serving thousands.</p>
+        </div>
+        <div class="timeline">
+            <div class="timeline-item" data-animate>
+                <div class="timeline-dot">
+                    <!-- Lightbulb icon -->
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#4A7C59" stroke-width="2" stroke-linecap="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 014 12.7V17H8v-2.3A7 7 0 0112 2z"/></svg>
+                </div>
+                <div class="timeline-content">
+                    <div class="timeline-year">The Spark</div>
+                    <h3>A Simple Observation</h3>
+                    <p>While working a part-time job at a local restaurant, the founder noticed bins full of untouched meals headed for the dumpster every closing shift. That waste haunted them — especially knowing a shelter three blocks away was turning people away for lack of food.</p>
+                </div>
+            </div>
+            <div class="timeline-item" data-animate>
+                <div class="timeline-dot">
+                    <!-- Code icon -->
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#4A7C59" stroke-width="2" stroke-linecap="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                </div>
+                <div class="timeline-content">
+                    <div class="timeline-year">The Build</div>
+                    <h3>A Mobile App Prototype</h3>
+                    <p>Channeling frustration into code, the founder built a mobile app for a computer science project — a platform that lets restaurants flag surplus food and instantly notifies nearby volunteers to pick it up and deliver it to shelters. The prototype matched 15 restaurants with 40 volunteers in its first month.</p>
+                </div>
+            </div>
+            <div class="timeline-item" data-animate>
+                <div class="timeline-dot">
+                    <!-- People icon -->
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#4A7C59" stroke-width="2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+                </div>
+                <div class="timeline-content">
+                    <div class="timeline-year">The Growth</div>
+                    <h3>Community Rallies In</h3>
+                    <p>Word spread fast. Local grocery chains, farms, and bakeries signed on. Volunteer signups tripled. The project outgrew the classroom and became HarvestForge — a registered nonprofit with a clear mission: rescue every salvageable meal and get it to someone who needs it, the same day.</p>
+                </div>
+            </div>
+            <div class="timeline-item" data-animate>
+                <div class="timeline-dot">
+                    <!-- Rocket icon -->
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#4A7C59" stroke-width="2" stroke-linecap="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 00-2.91-.09z"/><path d="M12 15l-3-3a22 22 0 012-3.95A12.88 12.88 0 0122 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 01-4 2z"/></svg>
+                </div>
+                <div class="timeline-content">
+                    <div class="timeline-year">Today</div>
+                    <h3>Scaling the Impact</h3>
+                    <p>HarvestForge now operates weekly distribution drives, partners with over 20 local farms for fresh produce, and runs a real-time logistics platform that has rescued more than half a million meals. The vision hasn't changed — just the scale.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- DIVIDER -->
+<div class="section-divider">
+    <svg viewBox="0 0 1440 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0,60 C360,0 1080,0 1440,60 L1440,60 L0,60 Z" fill="#F0EDE4"/>
+    </svg>
+</div>
+
+<!-- PROGRAMS -->
+<section id="programs">
+    <div class="container">
+        <div style="text-align:center;max-width:640px;margin:0 auto 56px;">
+            <div class="section-label" style="justify-content:center;" data-animate>What We Do</div>
+            <h2 class="section-title" data-animate>Programs That Turn Surplus Into Sustenance</h2>
+            <p class="section-desc" style="margin:12px auto 0;" data-animate>Each initiative is designed to close the gap between wasted food and hungry families — fast, efficiently, and with dignity.</p>
+        </div>
+        <div class="programs-grid">
+            <div class="program-card" data-animate>
+                <div class="program-card-image">
+                    <img src="assets/program1.jpg" alt="Volunteer using the SurplusSync mobile app to coordinate a food pickup" loading="lazy">
+                </div>
+                <div class="program-card-body">
+                    <div class="program-card-tag">Technology</div>
+                    <h3>SurplusSync App</h3>
+                    <p>Our real-time mobile platform alerts nearby volunteers the moment a restaurant or store flags surplus food. Smart routing ensures pickups happen within two hours, keeping meals fresh and safe for families who need them most.</p>
+                </div>
+            </div>
+            <div class="program-card" data-animate>
+                <div class="program-card-image">
+                    <img src="assets/program2.jpg" alt="Fresh produce from local farm partnerships" loading="lazy">
+                </div>
+                <div class="program-card-body">
+                    <div class="program-card-tag">Partnerships</div>
+                    <h3>FarmRoot Network</h3>
+                    <p>We partner with over 20 local farms to rescue produce that doesn't meet cosmetic retail standards but is perfectly nutritious. Weekly harvests bring fresh fruits and vegetables directly to shelters and community distribution points.</p>
+                </div>
+            </div>
+            <div class="program-card" data-animate>
+                <div class="program-card-image">
+                    <img src="assets/program3.jpg" alt="Community members learning to cook together in a shared kitchen" loading="lazy">
+                </div>
+                <div class="program-card-body">
+                    <div class="program-card-tag">Education</div>
+                    <h3>Nourish &amp; Know Workshops</h3>
+                    <p>Hands-on cooking workshops teach families how to transform rescued ingredients into delicious, nutritious meals. Participants learn meal planning, food storage, and zero-waste techniques — skills that stretch every dollar and every donation further.</p>
+                </div>
+            </div>
+            <div class="program-card" data-animate>
+                <div class="program-card-image">
+                    <img src="assets/program4.jpg" alt="Volunteers distributing meals during a neighborhood drive" loading="lazy">
+                </div>
+                <div class="program-card-body">
+                    <div class="program-card-tag">Community</div>
+                    <h3>Neighborhood Reach Drives</h3>
+                    <p>Every Saturday, our volunteer fleet fans out across underserved neighborhoods to deliver curated meal kits — rescued proteins, farm-fresh produce, and pantry staples. No registration, no questions. Just food for anyone who shows up.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- DIVIDER -->
+<div class="section-divider">
+    <svg viewBox="0 0 1440 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0,0 L1440,0 L1440,60 C1080,10 360,10 0,60 Z" fill="#F0EDE4"/>
+    </svg>
+</div>
+
+<!-- IMPACT -->
+<section id="impact">
+    <div class="container" style="position:relative;z-index:1;">
+        <div style="text-align:center;max-width:640px;margin:0 auto 56px;">
+            <div class="section-label" style="justify-content:center;" data-animate>Our Impact</div>
+            <h2 class="section-title" data-animate>Numbers That Tell Our Story</h2>
+            <p class="section-desc" style="margin:12px auto 0;" data-animate>Every statistic represents real meals on real tables — and real food kept out of landfills.</p>
+        </div>
+        <div class="impact-grid">
+            <div class="impact-card" data-animate>
+                <!-- Meal icon: plate with fork and knife -->
+                <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="24" cy="24" r="18" stroke="#D4A84B" stroke-width="2"/>
+                    <circle cx="24" cy="24" r="12" stroke="#D4A84B" stroke-width="1.5"/>
+                    <line x1="10" y1="38" x2="10" y2="10" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+                    <line x1="38" y1="10" x2="38" y2="24" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+                    <line x1="38" y1="28" x2="38" y2="38" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                <div class="impact-number">520K+</div>
+                <div class="impact-label">Meals Rescued to Date</div>
+            </div>
+            <div class="impact-card" data-animate>
+                <!-- People icon -->
+                <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="18" cy="16" r="6" stroke="#D4A84B" stroke-width="2"/>
+                    <circle cx="34" cy="16" r="5" stroke="#D4A84B" stroke-width="1.5"/>
+                    <path d="M6 40v-4a12 12 0 0124 0v4" stroke="#D4A84B" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M30 40v-3a10 10 0 018-9.8" stroke="#D4A84B" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+                <div class="impact-number">3,200</div>
+                <div class="impact-label">Families Served Weekly</div>
+            </div>
+            <div class="impact-card" data-animate>
+                <!-- Leaf / CO2 icon -->
+                <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M8 40 C8 40 12 10 40 8 C40 8 36 38 8 40Z" stroke="#D4A84B" stroke-width="2" fill="none"/>
+                    <path d="M8 40 C16 30 28 18 40 8" stroke="#D4A84B" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+                <div class="impact-number">780 tons</div>
+                <div class="impact-label">CO₂ Emissions Prevented</div>
+            </div>
+            <div class="impact-card" data-animate>
+                <!-- Volunteer hands icon -->
+                <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M14 28l-4-6a3 3 0 015.2-3l3.8 6" stroke="#D4A84B" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M19 25V14a3 3 0 016 0v10" stroke="#D4A84B" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M25 25V12a3 3 0 016 0v12" stroke="#D4A84B" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M31 25V16a3 3 0 016 0v12c0 8-6 14-14 14h-2c-6 0-11-4-13-10" stroke="#D4A84B" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                <div class="impact-number">850+</div>
+                <div class="impact-label">Active Volunteers</div>
+            </div>
+        </div>
+    </div>
+    <!-- Background pattern: large concentric circles -->
+    <svg class="impact-bg-pattern" width="400" height="400" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="200" cy="200" r="200" stroke="#fff" stroke-width="2"/>
+        <circle cx="200" cy="200" r="150" stroke="#fff" stroke-width="2"/>
+        <circle cx="200" cy="200" r="100" stroke="#fff" stroke-width="2"/>
+        <circle cx="200" cy="200" r="50" stroke="#fff" stroke-width="2"/>
+    </svg>
+</section>
+
+<!-- DIVIDER -->
+<div class="section-divider">
+    <svg viewBox="0 0 1440 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0,0 L1440,0 L1440,60 C1080,10 360,10 0,60 Z" fill="#4A7C59"/>
+    </svg>
+</div>
+
+<!-- FOUNDER -->
+<section id="founder">
+    <div class="container">
+        <div class="founder-grid">
+            <div class="founder-image-wrapper" data-animate="slide-left">
+                <div class="founder-image" id="founderImageContainer">
+                    <!-- Default: inline SVG avatar placeholder -->
+                    <svg id="founderPlaceholder" width="200" height="200" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="200" height="200" rx="20" fill="#E8E4DA"/>
+                        <circle cx="100" cy="76" r="36" fill="#C4BDA8"/>
+                        <ellipse cx="100" cy="170" rx="55" ry="44" fill="#C4BDA8"/>
+                        <circle cx="100" cy="76" r="32" fill="#D4CFC0"/>
+                        <ellipse cx="100" cy="170" rx="50" ry="40" fill="#D4CFC0"/>
+                    </svg>
+                </div>
+                <div class="founder-deco"></div>
+            </div>
+            <div data-animate="slide-right">
+                <div class="section-label">Meet the Founder</div>
+                <h2 class="section-title">test test</h2>
+                <p class="founder-name">Founder &amp; Executive Director</p>
+                <p class="founder-role">Computer Science Student</p>
+                <p class="founder-text">Growing up watching food go to waste while neighbors relied on food banks, test test knew technology could close that gap. What began as a class project — a mobile app to match surplus meals with volunteers — became a conviction: that no edible meal should ever reach a landfill while someone nearby goes hungry.</p>
+                <p class="founder-text">Today, test test leads HarvestForge's operations, technology development, and community partnerships, channeling a computer science education into a platform that has rescued over half a million meals.</p>
+                <blockquote class="founder-quote">"The food is already there. The people who need it are already there. We just had to build the bridge between them."</blockquote>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- DIVIDER -->
+<div class="section-divider">
+    <svg viewBox="0 0 1440 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0,60 C360,0 1080,0 1440,60 L1440,60 L0,60 Z" fill="#F0EDE4"/>
+    </svg>
+</div>
+
+<!-- CONTACT -->
+<section id="contact">
+    <div class="container">
+        <div style="text-align:center;max-width:640px;margin:0 auto 56px;">
+            <div class="section-label" style="justify-content:center;" data-animate>Get In Touch</div>
+            <h2 class="section-title" data-animate>We'd Love to Hear From You</h2>
+            <p class="section-desc" style="margin:12px auto 0;" data-animate>Whether you want to volunteer, donate food, or partner with us — reach out and let's make it happen.</p>
+        </div>
+        <div class="contact-grid">
+            <div class="contact-info-card" data-animate="slide-left">
+                <div class="contact-info-item">
+                    <div class="contact-icon">
+                        <!-- Email icon -->
+                        <svg viewBox="0 0 22 22" fill="none" stroke="#4A7C59" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="18" height="14" rx="3"/><polyline points="2 4 11 12 20 4"/></svg>
+                    </div>
+                    <div>
+                        <div class="contact-info-label">Email</div>
+                        <div class="contact-info-value footer-email"><a href="mailto:example@example.com">example@example.com</a></div>
+                    </div>
+                </div>
+                <div class="contact-info-item">
+                    <div class="contact-icon">
+                        <!-- Clock icon -->
+                        <svg viewBox="0 0 22 22" fill="none" stroke="#4A7C59" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="9"/><polyline points="11 6 11 11 15 13"/></svg>
+                    </div>
+                    <div>
+                        <div class="contact-info-label">Response Time</div>
+                        <div class="contact-info-value">We reply within 24 hours</div>
+                    </div>
+                </div>
+                <div style="margin-top:32px;">
+                    <!-- Decorative SVG: envelope with a leaf growing out of it -->
+                    <svg width="180" height="120" viewBox="0 0 180 120" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin:0 auto;display:block;">
+                        <rect x="20" y="30" width="140" height="80" rx="12" stroke="#4A7C59" stroke-width="2" fill="rgba(74,124,89,0.04)"/>
+                        <polyline points="20,30 90,76 160,30" stroke="#4A7C59" stroke-width="2" fill="none" stroke-linecap="round"/>
+                        <path d="M90 30 C90 10 110 0 120 5" stroke="#D4A84B" stroke-width="2" fill="none" stroke-linecap="round"/>
+                        <path d="M90 30 C85 12 95 2 105 0" stroke="#4A7C59" stroke-width="2" fill="none" stroke-linecap="round"/>
+                        <ellipse cx="117" cy="7" rx="8" ry="5" fill="rgba(74,124,89,0.15)" transform="rotate(-30 117 7)"/>
+                        <ellipse cx="103" cy="3" rx="7" ry="4" fill="rgba(212,168,75,0.2)" transform="rotate(15 103 3)"/>
+                    </svg>
+                </div>
+            </div>
+            <form class="contact-form" id="contactForm" data-animate="slide-right" novalidate>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="contactName">Your Name *</label>
+                        <input type="text" id="contactName" name="name" required placeholder="Full name">
+                    </div>
+                    <div class="form-group">
+                        <label for="contactEmail">Your Email *</label>
+                        <input type="email" id="contactEmail" name="email" required placeholder="you@email.com">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="contactSubject">Subject</label>
+                    <input type="text" id="contactSubject" name="subject" placeholder="How can we help?">
+                </div>
+                <div class="form-group">
+                    <label for="contactMessage">Message *</label>
+                    <textarea id="contactMessage" name="message" required placeholder="Tell us what's on your mind..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary" style="align-self:flex-start;">Send Message</button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- DIVIDER -->
+<div class="section-divider">
+    <svg viewBox="0 0 1440 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0,0 L1440,0 L1440,60 C1080,10 360,10 0,60 Z" fill="#F0EDE4"/>
+    </svg>
+</div>
+
+<!-- DONATE -->
+<section id="donate">
+    <!-- Background decorative circles -->
+    <div class="donate-bg-circle" style="width:400px;height:400px;top:-200px;right:-100px;"></div>
+    <div class="donate-bg-circle" style="width:300px;height:300px;bottom:-150px;left:-80px;"></div>
+    <div class="container" style="position:relative;z-index:1;">
+        <div class="donate-wrapper">
+            <div class="section-label" style="justify-content:center;" data-animate>Support Our Mission</div>
+            <h2 class="section-title" data-animate style="color:#fff;">Every Dollar Rescues a Meal</h2>
+            <p class="donate-desc" data-animate>Your donation fuels the logistics — the drivers, the coolers, the app — that get surplus meals from kitchen doors to family tables in under two hours.</p>
+            <!-- Donation SVG: a hand holding a plate with a heart -->
+            <svg class="donate-svg" width="120" height="100" viewBox="0 0 120 100" fill="none" xmlns="http://www.w3.org/2000/svg" data-animate="scale">
+                <ellipse cx="60" cy="80" rx="50" ry="8" fill="rgba(212,168,75,0.15)"/>
+                <path d="M30 70 C20 65 15 55 20 45 C25 35 40 35 45 42" stroke="#D4A84B" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                <path d="M90 70 C100 65 105 55 100 45 C95 35 80 35 75 42" stroke="#D4A84B" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                <ellipse cx="60" cy="56" rx="30" ry="6" stroke="#D4A84B" stroke-width="2" fill="rgba(212,168,75,0.08)"/>
+                <path d="M60 28 C55 20 44 20 44 28 C44 38 60 46 60 46 C60 46 76 38 76 28 C76 20 65 20 60 28Z" fill="#E8523A" opacity="0.8"/>
+            </svg>
+            <div class="donate-amounts" data-animate>
+                <button class="donate-amount" data-amount="15">$15</button>
+                <button class="donate-amount active" data-amount="35">$35</button>
+                <button class="donate-amount" data-amount="75">$75</button>
+                <button class="donate-amount" data-amount="150">$150</button>
+                <input type="text" class="donate-custom" id="donateCustom" placeholder="Custom $" aria-label="Custom donation amount">
+            </div>
+            <p class="donate-desc" data-animate>$35 rescues and delivers approximately 50 meals to families in need.</p>
+            <button class="btn btn-donate" id="donateBtn" data-animate style="font-size:1.1rem;padding:16px 48px;">Continue to Donate</button>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="container">
+        <div class="footer-inner">
+            <div>
+                <div class="footer-brand">HarvestForge</div>
+                <p class="footer-tagline">Forging a future where no meal goes to waste and no neighbor goes hungry.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Navigate</h4>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#problem">About Us</a></li>
+                    <li><a href="#programs">Programs</a></li>
+                    <li><a href="#impact">Impact</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                    <li><a href="#donate">Donate</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Contact</h4>
+                <ul>
+                    <li class="footer-email"><a href="mailto:example@example.com">example@example.com</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 HarvestForge. All rights reserved.
+        </div>
+    </div>
+</footer>
+
+<!-- TOAST -->
+<div class="toast toast-success" id="toastSuccess">Message sent successfully!</div>
+<div class="toast toast-donate" id="toastDonate">Thank you for your generosity!</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="donateModal">
+    <div class="modal">
+        <svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin:0 auto 20px;">
+            <circle cx="32" cy="32" r="30" stroke="#4A7C59" stroke-width="2" fill="rgba(74,124,89,0.08)"/>
+            <path d="M20 34l8 8 16-18" stroke="#4A7C59" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <h3>Thank You!</h3>
+        <p id="modalMessage">Your generous donation of $35 will help us rescue and deliver meals to families in need.</p>
+        <button class="btn btn-primary" id="modalClose">Close</button>
+    </div>
+</div>
+
+<script>
+(function() {
+    'use strict';
+
+    // ---- Smooth scroll polyfill ----
+    if (!('scrollBehavior' in document.documentElement.style)) {
+        var smoothScroll = function(target) {
+            var start = window.pageYOffset;
+            var end = target.getBoundingClientRect().top + start - parseInt(getComputedStyle(document.documentElement).getPropertyValue('--nav-height')) || 72;
+            var duration = 600;
+            var startTime = null;
+            function step(currentTime) {
+                if (!startTime) startTime = currentTime;
+                var progress = Math.min((currentTime - startTime) / duration, 1);
+                var ease = progress < 0.5 ? 2 * progress * progress : -1 + (4 - 2 * progress) * progress;
+                window.scrollTo(0, start + (end - start) * ease);
+                if (progress < 1) requestAnimationFrame(step);
+            }
+            requestAnimationFrame(step);
+        };
+        document.querySelectorAll('a[href^="#"]').forEach(function(link) {
+            link.addEventListener('click', function(e) {
+                var hash = this.getAttribute('href');
+                if (hash && hash.length > 1) {
+                    var target = document.querySelector(hash);
+                    if (target) {
+                        e.preventDefault();
+                        smoothScroll(target);
+                        history.pushState(null, '', hash);
+                    }
+                }
+            });
+        });
+    }
+
+    // ---- Sticky nav shadow ----
+    var nav = document.querySelector('.nav');
+    window.addEventListener('scroll', function() {
+        nav.classList.toggle('scrolled', window.scrollY > 20);
+    }, { passive: true });
+
+    // ---- Hamburger menu ----
+    var hamburger = document.getElementById('hamburger');
+    var navLinks = document.getElementById('navLinks');
+    hamburger.addEventListener('click', function() {
+        var open = navLinks.classList.toggle('open');
+        hamburger.setAttribute('aria-expanded', open);
+    });
+    navLinks.querySelectorAll('a').forEach(function(link) {
+        link.addEventListener('click', function() {
+            navLinks.classList.remove('open');
+            hamburger.setAttribute('aria-expanded', 'false');
+        });
+    });
+
+    // ---- Intersection Observer animations ----
+    if ('IntersectionObserver' in window) {
+        var observer = new IntersectionObserver(function(entries) {
+            entries.forEach(function(entry) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+        document.querySelectorAll('[data-animate]').forEach(function(el) {
+            observer.observe(el);
+        });
+    } else {
+        // Fallback: show everything immediately
+        document.querySelectorAll('[data-animate]').forEach(function(el) {
+            el.classList.add('visible');
+        });
+    }
+
+    // ---- Founder image runtime check ----
+    var founderImg = new Image();
+    founderImg.onload = function() {
+        var container = document.getElementById('founderImageContainer');
+        var placeholder = document.getElementById('founderPlaceholder');
+        if (placeholder) placeholder.style.display = 'none';
+        var img = document.createElement('img');
+        img.src = 'assets/founder.png';
+        img.alt = 'test test, Founder of HarvestForge';
+        img.loading = 'lazy';
+        container.appendChild(img);
+    };
+    founderImg.onerror = function() {
+        // Keep SVG placeholder — no action needed
+    };
+    founderImg.src = 'assets/founder.png';
+
+    // ---- Contact form ----
+    var contactForm = document.getElementById('contactForm');
+    var toastSuccess = document.getElementById('toastSuccess');
+    contactForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        var name = document.getElementById('contactName');
+        var email = document.getElementById('contactEmail');
+        var message = document.getElementById('contactMessage');
+        var valid = true;
+
+        [name, email, message].forEach(function(field) {
+            field.style.borderColor = '';
+            if (!field.value.trim()) {
+                field.style.borderColor = '#E8523A';
+                valid = false;
+            }
+        });
+
+        if (email.value && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value)) {
+            email.style.borderColor = '#E8523A';
+            valid = false;
+        }
+
+        if (!valid) return;
+
+        toastSuccess.classList.add('show');
+        setTimeout(function() { toastSuccess.classList.remove('show'); }, 3500);
+        contactForm.reset();
+    });
+
+    // ---- Donate section ----
+    var donateAmountBtns = document.querySelectorAll('.donate-amount');
+    var donateCustom = document.getElementById('donateCustom');
+    var donateBtn = document.getElementById('donateBtn');
+    var donateModal = document.getElementById('donateModal');
+    var modalMessage = document.getElementById('modalMessage');
+    var modalClose = document.getElementById('modalClose');
+    var selectedAmount = 35;
+
+    donateAmountBtns.forEach(function(btn) {
+        btn.addEventListener('click', function() {
+            donateAmountBtns.forEach(function(b) { b.classList.remove('active'); });
+            btn.classList.add('active');
+            selectedAmount = parseInt(btn.getAttribute('data-amount'));
+            donateCustom.value = '';
+        });
+    });
+
+    donateCustom.addEventListener('input', function() {
+        var val = this.value.replace(/[^0-9]/g, '');
+        this.value = val;
+        if (val) {
+            donateAmountBtns.forEach(function(b) { b.classList.remove('active'); });
+            selectedAmount = parseInt(val) || 0;
+        }
+    });
+
+    donateBtn.addEventListener('click', function() {
+        if (selectedAmount < 1) return;
+        var meals = Math.round(selectedAmount / 0.7);
+        modalMessage.textContent = 'Your generous donation of $' + selectedAmount + ' will help us rescue and deliver approximately ' + meals + ' meals to families in need.';
+        donateModal.classList.add('active');
+    });
+
+    modalClose.addEventListener('click', function() {
+        donateModal.classList.remove('active');
+    });
+
+    donateModal.addEventListener('click', function(e) {
+        if (e.target === donateModal) {
+            donateModal.classList.remove('active');
+        }
+    });
+})();
+</script>
+
+</body>
+</html>
